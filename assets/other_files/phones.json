@@ -1,0 +1,54 @@
+{
+  "phones": [
+    {
+      "number": "692978636",
+      "name": "Jean Dupont",
+      "gender": "M"
+    },
+    {
+      "number": "683922525",
+      "name": "Marie Curie",
+      "gender": "F"
+    },
+    {
+      "number": "694656226",
+      "name": "Pierre Martin",
+      "gender": "M"
+    },
+    {
+      "number": "693340476",
+      "name": "Sophie Dubois",
+      "gender": "F"
+    },
+    {
+      "number": "695019834",
+      "name": "Lucie Bernard",
+      "gender": "F"
+    },
+    {
+      "number": "890123456",
+      "name": "Ahmed Diallo",
+      "gender": "M"
+    },
+    {
+      "number": "789012345",
+      "name": "Fatima Traoré",
+      "gender": "F"
+    },
+    {
+      "number": "901234567",
+      "name": "Carlos Costa",
+      "gender": "M"
+    },
+    {
+      "number": "0987654321",
+      "name": "Elena Petrova",
+      "gender": "F"
+    },
+    {
+      "number": "0712345678",
+      "name": "David Smith",
+      "gender": "M"
+    }
+  ]
+}

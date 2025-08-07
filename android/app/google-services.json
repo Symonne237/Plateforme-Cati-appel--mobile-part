@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "1066963157893",
+    "project_id": "mycallapp-3ab28",
+    "storage_bucket": "mycallapp-3ab28.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1066963157893:android:436d6a60a21dd96f66baec",
+        "android_client_info": {
+          "package_name": "com.example.calling_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1066963157893-g4p6ggu4rg9fngo95hso1t9ao5dcprp4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBRYdNjL1clf-bOrHeQtJ82l77TB0ezrAg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1066963157893-g4p6ggu4rg9fngo95hso1t9ao5dcprp4.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1066963157893-7pktvirk69n1ap9le63pq69o7thiv0nr.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.callingApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
