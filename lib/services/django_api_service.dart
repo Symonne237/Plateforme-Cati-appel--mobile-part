@@ -19,14 +19,14 @@ class DjangoApiService {
   Future<void> saveAuthToken(
     String token,
     String username,
-    int Id,
+    int id,
     String email,
     String userType,
   ) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString(_authTokenKey, token);
     await prefs.setString(_usernameKey, username);
-    await prefs.setInt(_userIdKey, Id);
+    await prefs.setInt(_userIdKey, id);
     await prefs.setString(_userEmailKey, email);
     await prefs.setString(_userTypeKey, userType); // Enregistrez le userType
     debugPrint('Token, Username, Id, Email, User Type saved.');
@@ -68,7 +68,8 @@ class DjangoApiService {
     debugPrint('Token, Username,  Id, Email, User Type cleared.');
   }
 
-  // Méthode générique pour les requêtes HTTP avec authentification
+  final String baseUrl = "http://192.168.100.3:8000/api";
+
   Future<Map<String, dynamic>> _sendRequest(
     String method,
     String endpoint, {
@@ -95,58 +96,74 @@ class DjangoApiService {
         case 'GET':
           response = await http.get(url, headers: headers);
           break;
-        // Ajoutez d'autres méthodes si nécessaire (PUT, DELETE)
         default:
-          throw Exception('Méthode HTTP non supportée: $method');
+          return {
+            'success': false,
+            'message': 'Méthode HTTP non supportée: $method',
+          };
       }
 
       debugPrint('Statut de la réponse pour $endpoint: ${response.statusCode}');
       debugPrint('Corps de la réponse pour $endpoint: ${response.body}');
 
       if (response.statusCode >= 200 && response.statusCode < 300) {
-        final responseBody = jsonDecode(
-          utf8.decode(response.bodyBytes),
-        ); // Décodez en UTF-8
-        if (endpoint == '/login/' && responseBody['token'] != null) {
-          await saveAuthToken(
-            responseBody['token'],
-            responseBody['username'],
-            responseBody['id'] as int,
-            responseBody['email'],
-            responseBody['user_type'], // Passez le user_type
-          );
-        }
-        return {
-          'success': true,
-          'message': 'Opération réussie',
-          'data': responseBody,
-        };
-      } else {
-        final errorBody = jsonDecode(
-          utf8.decode(response.bodyBytes),
-        ); // Décodez en UTF-8
-        String errorMessage = 'Erreur du serveur.';
-        if (errorBody is Map) {
-          if (errorBody['detail'] != null) {
-            errorMessage = errorBody['detail'];
-          } else if (errorBody.isNotEmpty) {
-            // Tente de trouver le premier message d'erreur dans les champs
-            errorMessage =
-                errorBody.values.first is List
-                    ? errorBody.values.first[0]
-                    : errorBody.values.first.toString();
+        try {
+          final responseBody = jsonDecode(utf8.decode(response.bodyBytes));
+          if (endpoint == '/login/' && responseBody['token'] != null) {
+            String userType = responseBody['profile']?['role'] ?? 'mobile_user';
+            await saveAuthToken(
+              responseBody['token'],
+              responseBody['user']['username'],
+              responseBody['user']['id'] as int,
+              responseBody['user']['email'],
+              userType,
+            );
           }
-        } else if (errorBody is List && errorBody.isNotEmpty) {
-          errorMessage = errorBody[0].toString();
+          return {
+            'success': true,
+            'message': responseBody['message'] ?? 'Opération réussie',
+            'data': responseBody,
+          };
+        } on FormatException {
+          return {
+            'success': false,
+            'message': "Erreur: le serveur a renvoyé une réponse non-JSON.",
+            'statusCode': response.statusCode,
+          };
         }
-        return {
-          'success': false,
-          'message': errorMessage,
-          'statusCode': response.statusCode,
-        };
+      } else {
+        try {
+          final errorBody = jsonDecode(utf8.decode(response.bodyBytes));
+          String errorMessage = 'Erreur du serveur.';
+          if (errorBody is Map) {
+            if (errorBody['message'] != null) {
+              errorMessage = errorBody['message'];
+            } else if (errorBody['detail'] != null) {
+              errorMessage = errorBody['detail'];
+            } else if (errorBody.isNotEmpty) {
+              errorMessage =
+                  errorBody.values.first is List
+                      ? errorBody.values.first[0]
+                      : errorBody.values.first.toString();
+            }
+          } else if (errorBody is List && errorBody.isNotEmpty) {
+            errorMessage = errorBody[0].toString();
+          }
+          return {
+            'success': false,
+            'message': errorMessage,
+            'statusCode': response.statusCode,
+          };
+        } on FormatException {
+          return {
+            'success': false,
+            'message': "Erreur du serveur (réponse non-JSON).",
+            'statusCode': response.statusCode,
+          };
+        }
       }
-    } on http.ClientException catch (e) {
-      debugPrint('Erreur réseau ClientException: $e');
+    } on http.ClientException {
+      debugPrint('Erreur réseau ClientException');
       return {
         'success': false,
         'message':
@@ -161,13 +178,14 @@ class DjangoApiService {
     }
   }
 
+  // Les fonctions loginUser et registerUser renvoient le message d'API directement
   Future<Map<String, dynamic>> registerUser({
     required String username,
     required String email,
     required String password,
     required String password2,
   }) async {
-    return _sendRequest(
+    final response = await _sendRequest(
       'POST',
       '/register/',
       data: {
@@ -177,17 +195,19 @@ class DjangoApiService {
         'password2': password2,
       },
     );
+    return response;
   }
 
   Future<Map<String, dynamic>> loginUser({
     required String username,
     required String password,
   }) async {
-    return _sendRequest(
+    final response = await _sendRequest(
       'POST',
       '/login/',
       data: {'username': username, 'password': password},
     );
+    return response;
   }
 
   Future<Map<String, dynamic>> logoutUser() async {
