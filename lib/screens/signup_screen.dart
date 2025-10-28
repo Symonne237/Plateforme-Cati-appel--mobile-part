@@ -40,7 +40,7 @@ class _SignupScreenState extends State<SignupScreen> {
             //
             content: Text(
               //
-              "Veuillez accepter les conditions générales.", //
+              "Please accept the terms and conditions.", //
               style: TextStyle(fontSize: 20.0), //
             ),
           ),
@@ -66,7 +66,7 @@ class _SignupScreenState extends State<SignupScreen> {
               content: Text(
                 //
                 response['message'] ?? //
-                    "Enregistré avec succès! Veuillez vous connecter maintenant.", //
+                    "Registered successfully! Please log in now.", //
                 style: const TextStyle(fontSize: 20.0), //
               ),
             ),
@@ -84,7 +84,7 @@ class _SignupScreenState extends State<SignupScreen> {
               content: Text(
                 //
                 response['message'] ?? //
-                    "Une erreur est survenue lors de l'inscription.", //
+                    "An error occurred during registration.", //
                 style: const TextStyle(fontSize: 20.0), //
               ),
             ),
@@ -93,7 +93,7 @@ class _SignupScreenState extends State<SignupScreen> {
       } catch (e) {
         debugPrint(
           //
-          "Erreur inattendue lors de l'inscription (catch global): $e", //
+          "Unexpected error while registering (global catch): $e", //
         );
         ScaffoldMessenger.of(context).showSnackBar(
           //
@@ -101,7 +101,7 @@ class _SignupScreenState extends State<SignupScreen> {
             //
             content: Text(
               //
-              "Une erreur inattendue est survenue: ${e.toString()}", //
+              "Something went wrong: ${e.toString()}", //
               style: const TextStyle(fontSize: 20.0), //
             ),
           ),
@@ -147,7 +147,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     children: [
                       Text(
                         //
-                        'Créer un compte', //
+                        'Create an account', //
                         style: TextStyle(
                           //
                           fontSize: 30.0, //
@@ -164,14 +164,14 @@ class _SignupScreenState extends State<SignupScreen> {
                           //
                           if (text == null || text.isEmpty) {
                             //
-                            return 'Le nom d\'utilisateur ne peut pas être vide'; //
+                            return 'Username cannot be empty'; //
                           }
                           return null; //
                         },
                         decoration: InputDecoration(
                           //
-                          label: const Text('Nom d\'utilisateur'), //
-                          hintText: 'Entrez votre nom d\'utilisateur', //
+                          label: const Text('Username'), //
+                          hintText: 'Enter your username', //
                           hintStyle: const TextStyle(color: Colors.black26), //
                           border: OutlineInputBorder(
                             //
@@ -198,18 +198,18 @@ class _SignupScreenState extends State<SignupScreen> {
                           //
                           if (text == null || text.isEmpty) {
                             //
-                            return 'L\'email ne peut pas être vide'; //
+                            return 'Email cannot be empty'; //
                           }
                           if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(text)) {
                             //
-                            return 'Veuillez entrer une adresse email valide'; //
+                            return 'Please enter a valid email address'; //
                           }
                           return null; //
                         },
                         decoration: InputDecoration(
                           //
                           label: const Text('Email'), //
-                          hintText: 'Entrez votre email', //
+                          hintText: 'Enter your email', //
                           hintStyle: const TextStyle(color: Colors.black26), //
                           border: OutlineInputBorder(
                             //
@@ -237,18 +237,18 @@ class _SignupScreenState extends State<SignupScreen> {
                           //
                           if (text == null || text.isEmpty) {
                             //
-                            return 'Le mot de passe ne peut pas être vide'; //
+                            return 'Password cannot be empty'; //
                           }
                           if (text.length < 6) {
                             //
-                            return 'Le mot de passe doit contenir au moins 6 caractères'; //
+                            return 'Password must contain at least 6 characters'; //
                           }
                           return null; //
                         },
                         decoration: InputDecoration(
                           //
-                          label: const Text('Mot de passe'), //
-                          hintText: 'Entrez votre mot de passe', //
+                          label: const Text('Password'), //
+                          hintText: 'Enter your password', //
                           hintStyle: const TextStyle(color: Colors.black26), //
                           border: OutlineInputBorder(
                             //
@@ -276,18 +276,18 @@ class _SignupScreenState extends State<SignupScreen> {
                           //
                           if (text == null || text.isEmpty) {
                             //
-                            return 'Veuillez confirmer votre mot de passe'; //
+                            return 'Please confirm your password'; //
                           }
                           if (text != pwdController.text) {
                             //
-                            return 'Les mots de passe ne correspondent pas'; //
+                            return 'Passwords do not match'; //
                           }
                           return null; //
                         },
                         decoration: InputDecoration(
                           //
-                          label: const Text('Confirmer le mot de passe'), //
-                          hintText: 'Retapez votre mot de passe', //
+                          label: const Text('Confirm password'), //
+                          hintText: 'Retype your password', //
                           hintStyle: const TextStyle(color: Colors.black26), //
                           border: OutlineInputBorder(
                             //
@@ -326,7 +326,7 @@ class _SignupScreenState extends State<SignupScreen> {
                             //
                             child: Text(
                               //
-                              'J\'accepte les conditions générales', //
+                              'I accept the terms and conditions', //
                               style: TextStyle(color: Colors.black45), //
                               overflow: TextOverflow.ellipsis, //
                             ),
@@ -352,7 +352,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         children: [
                           const Text(
                             //
-                            'Vous avez déjà un compte ? ', //
+                            'You already have an account ? ', //
                             style: TextStyle(color: Colors.black45), //
                           ),
                           GestureDetector(

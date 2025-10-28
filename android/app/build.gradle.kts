@@ -16,6 +16,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+        isCoreLibraryDesugaringEnabled = true // This stays in compileOptions
     }
 
     kotlinOptions {
@@ -28,10 +29,11 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         //minSdk = flutter.minSdkVersion
-        minSdk = 23
+        minSdk = 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        //isMultiDexEnabled = true // 👈 This MUST be in defaultConfig
     }
 
     buildTypes {
@@ -46,9 +48,11 @@ android {
 flutter {
     source = "../.."
 }
-/* les lignes ci-dessous ont ete ajoutees par moi pr sdk de firebase
+//les lignes ci-dessous ont ete ajoutees par moi pr sdk de firebase
 dependencies {
   // Import the Firebase BoM
-  implementation platform('com.google.firebase:firebase-bom:33.11.0')
-
-}*/
+  //implementation platform('com.google.firebase:firebase-bom:33.11.0')
+  implementation("androidx.multidex:multidex:2.0.1")
+  coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4") // 👈 Mettre à jour cette ligne
+  
+}

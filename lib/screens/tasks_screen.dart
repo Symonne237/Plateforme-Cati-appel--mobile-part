@@ -25,7 +25,7 @@ class _TasksScreenState extends State<TasksScreen> {
   final AuthMethods _authMethods =
       AuthMethods(); // Instance pour la déconnexion
 
-  String _userName = 'Enquêteur';
+  String _userName = 'Surveyor';
   bool _isLoadingUser = true;
 
   @override
@@ -61,9 +61,7 @@ class _TasksScreenState extends State<TasksScreen> {
     return Scaffold(
       appBar: AppBar(
         title:
-            _isLoadingUser
-                ? const Text("Bonjour...")
-                : Text("Bonjour $_userName!"),
+            _isLoadingUser ? const Text("Hello...") : Text("Hello $_userName!"),
         centerTitle: true,
         actions: [
           IconButton(
@@ -84,7 +82,7 @@ class _TasksScreenState extends State<TasksScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text(
-              'Sélectionnez une tâche :',
+              'Select a task :',
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),

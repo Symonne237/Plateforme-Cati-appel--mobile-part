@@ -95,7 +95,7 @@ class _SigninScreenState extends State<SigninScreen> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        'Bienvenue',
+                        'Welcome',
                         style: TextStyle(
                           fontSize: 30.0,
                           fontWeight: FontWeight.w900,
@@ -107,13 +107,13 @@ class _SigninScreenState extends State<SigninScreen> {
                         controller: usernameController,
                         validator: (text) {
                           if (text == null || text.isEmpty) {
-                            return 'Le nom d\'utilisateur ne peut pas être vide';
+                            return 'Username cannot be empty';
                           }
                           return null;
                         },
                         decoration: InputDecoration(
-                          label: const Text('Nom d\'utilisateur'),
-                          hintText: 'Entrez votre nom d\'utilisateur',
+                          label: const Text('Username'),
+                          hintText: 'Enter your username',
                           hintStyle: const TextStyle(color: Colors.black26),
                           border: OutlineInputBorder(
                             borderSide: const BorderSide(color: Colors.black12),
@@ -131,13 +131,13 @@ class _SigninScreenState extends State<SigninScreen> {
                         obscureText: true,
                         validator: (text) {
                           if (text == null || text.isEmpty) {
-                            return 'Le mot de passe ne peut pas être vide';
+                            return 'Password can be empty';
                           }
                           return null;
                         },
                         decoration: InputDecoration(
-                          label: const Text('Mot de passe'),
-                          hintText: 'Entrez votre mot de passe',
+                          label: const Text('Password'),
+                          hintText: 'Enter your password please',
                           hintStyle: const TextStyle(color: Colors.black26),
                           border: OutlineInputBorder(
                             borderSide: const BorderSide(color: Colors.black12),
@@ -165,7 +165,7 @@ class _SigninScreenState extends State<SigninScreen> {
                                 activeColor: lightColorScheme.primary,
                               ),
                               const Text(
-                                'Se souvenir de moi',
+                                'Remember me',
                                 style: TextStyle(color: Colors.black45),
                               ),
                             ],
@@ -180,7 +180,7 @@ class _SigninScreenState extends State<SigninScreen> {
                               );
                             },
                             child: Text(
-                              'Mot de passe oublié?',
+                              'Forgot password ?',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: lightColorScheme.primary,
